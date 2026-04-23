@@ -26,12 +26,12 @@
 Summary:	Open-source implementation of the Java Platform, Standard Edition
 Summary(pl.UTF-8):	Wolnoźródłowa implementacja Java 25 SE
 Name:		openjdk25
-Version:	25.0.2
-Release:	2
+Version:	25.0.3
+Release:	1
 License:	GPL v2
 Group:		Development/Languages/Java
 Source0:	https://github.com/openjdk/jdk25u/archive/jdk-%{version}-ga/%{name}-%{version}.tar.gz
-# Source0-md5:	7c20243fda3ad1ddd7661783c03ebb2a
+# Source0-md5:	9c8495e7421953ae03cf0c90e515d488
 Source10:	make-cacerts.sh
 Patch0:		no_optflags.patch
 Patch1:		no_optflags_vardeps.patch

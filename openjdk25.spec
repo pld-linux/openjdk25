@@ -1,5 +1,6 @@
 %bcond_with	bootstrap	# build a bootstrap version, using older jdk
 %bcond_without	cacerts		# don't include the default CA certificates
+%bcond_without	pandoc		# man pages (pandoc required)
 
 %if %{with bootstrap}
 %define		use_jdk	openjdk24
@@ -54,6 +55,7 @@ BuildRequires:	lcms2-devel >= 2.11
 BuildRequires:	libjpeg-devel
 BuildRequires:	libpng-devel >= 2:1.6.37
 BuildRequires:	lsb-release
+%{?with_pandoc:BuildRequires:	pandoc}
 BuildRequires:	pcsc-lite-devel
 BuildRequires:	pkgconfig
 BuildRequires:	rpm-build >= 4.6
@@ -429,9 +431,11 @@ ln -s %{dstreldir} $RPM_BUILD_ROOT%{_jvmdir}/java
 mv $RPM_BUILD_ROOT%{dstdir}/demo $RPM_BUILD_ROOT%{_examplesdir}/%{name}-%{version}
 mv $RPM_BUILD_ROOT%{dstdir}/lib/src.zip $RPM_BUILD_ROOT%{_javasrcdir}/%{name}-jdk.zip
 
+%if %{with pandoc}
 # move manual pages to its place
 mv $RPM_BUILD_ROOT%{dstdir}/man/man1 $RPM_BUILD_ROOT%{_mandir}/man1
 rmdir $RPM_BUILD_ROOT%{dstdir}/man
+%endif
 
 # replace duplicates with symlinks, link to %{_bindir}
 for path in $RPM_BUILD_ROOT%{dstdir}/bin/*; do
@@ -482,6 +486,7 @@ rm -rf $RPM_BUILD_ROOT
 %attr(755,root,root) %{_bindir}/jwebserver
 %attr(755,root,root) %{_bindir}/serialver
 %{_jvmdir}/java
+%if %{with pandoc}
 %{_mandir}/man1/jarsigner.1*
 %{_mandir}/man1/javac.1*
 %{_mandir}/man1/javadoc.1*
@@ -505,6 +510,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man1/jstatd.1*
 %{_mandir}/man1/jwebserver.1*
 %{_mandir}/man1/serialver.1*
+%endif
 
 %files jdk-base
 %defattr(644,root,root,755)
@@ -545,11 +551,13 @@ rm -rf $RPM_BUILD_ROOT
 %attr(755,root,root) %{_bindir}/jrunscript
 %attr(755,root,root) %{_bindir}/keytool
 %attr(755,root,root) %{_bindir}/rmiregistry
+%if %{with pandoc}
 %{_mandir}/man1/java.1*
 %{_mandir}/man1/jfr.1*
 %{_mandir}/man1/jrunscript.1*
 %{_mandir}/man1/keytool.1*
 %{_mandir}/man1/rmiregistry.1*
+%endif
 
 %files jre-base
 %defattr(644,root,root,755)
@@ -641,7 +649,7 @@ rm -rf $RPM_BUILD_ROOT
 %files jar
 %defattr(644,root,root,755)
 %attr(755,root,root) %{_bindir}/jar
-%{_mandir}/man1/jar.1*
+%{?with_pandoc:%{_mandir}/man1/jar.1*}
 
 %files jdk-sources
 %defattr(644,root,root,755)

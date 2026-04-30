@@ -20,6 +20,10 @@
 %define		with_svml	1
 %endif
 
+%ifarch aarch64
+%define		with_sleef	1
+%endif
+
 # class data version seen with file(1) that this jvm is able to load
 %define		_classdataversion 69.0
 
@@ -620,6 +624,7 @@ rm -rf $RPM_BUILD_ROOT
 %ifarch %{x8664}
 %attr(755,root,root) %{dstdir}/lib/libsimdsort.so
 %endif
+%{?with_sleef:%attr(755,root,root) %{dstdir}/lib/libsleef.so}
 %attr(755,root,root) %{dstdir}/lib/libsyslookup.so
 %attr(755,root,root) %{dstdir}/lib/libjavajpeg.so
 %attr(755,root,root) %{dstdir}/lib/libjdwp.so

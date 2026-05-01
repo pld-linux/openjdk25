@@ -41,7 +41,6 @@ Patch0:		no_optflags.patch
 Patch1:		no_optflags_vardeps.patch
 URL:		http://openjdk.java.net/
 BuildRequires:	alsa-lib-devel
-BuildRequires:	ant
 BuildRequires:	autoconf
 BuildRequires:	bash
 %{?with_cacerts:BuildRequires:	ca-certificates-update}

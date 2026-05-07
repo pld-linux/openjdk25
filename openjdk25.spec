@@ -31,7 +31,7 @@ Summary:	Open-source implementation of the Java Platform, Standard Edition
 Summary(pl.UTF-8):	Wolnoźródłowa implementacja Java 25 SE
 Name:		openjdk25
 Version:	25.0.3
-Release:	1
+Release:	2
 License:	GPL v2
 Group:		Development/Languages/Java
 Source0:	https://github.com/openjdk/jdk25u/archive/jdk-%{version}-ga/%{name}-%{version}.tar.gz
@@ -290,7 +290,7 @@ użyciu wolnego oprogramowania.
 Summary:	OpenJDK - JMods
 Summary(pl.UTF-8):	OpenJDK - JMods
 Group:		Development/Languages/Java
-Requires:	%{name}-jdk-base = %{version}-%{release}
+Requires:	%{name}-jdk = %{version}-%{release}
 
 %description jmods
 JMods for OpenJDK.

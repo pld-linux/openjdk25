@@ -30,12 +30,12 @@
 Summary:	Open-source implementation of the Java Platform, Standard Edition
 Summary(pl.UTF-8):	Wolnoźródłowa implementacja Java 25 SE
 Name:		openjdk25
-Version:	25.0.4
+Version:	25.0.5.0.3
 Release:	1
 License:	GPL v2
 Group:		Development/Languages/Java
 Source0:	https://github.com/openjdk/jdk25u/archive/jdk-%{version}-ga/%{name}-%{version}.tar.gz
-# Source0-md5:	77ea8a6162a0850bc322e0b576e67dec
+# Source0-md5:	a0569c783077f8b924d1cb4adc4f013a
 Source10:	make-cacerts.sh
 Patch0:		no_optflags.patch
 Patch1:		no_optflags_vardeps.patch
@@ -43,7 +43,8 @@ URL:		http://openjdk.java.net/
 BuildRequires:	alsa-lib-devel
 BuildRequires:	autoconf
 BuildRequires:	bash
-%{?with_cacerts:BuildRequires:	ca-certificates-update}
+# cacerts is generated from it; 20260816-1 drops the compromised eMudhra roots (CVE-2026-91403)
+%{?with_cacerts:BuildRequires:	ca-certificates-update >= 20260816-1}
 BuildRequires:	cups-devel
 BuildRequires:	elfutils-devel
 BuildRequires:	fontconfig-devel
